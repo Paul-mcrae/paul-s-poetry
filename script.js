@@ -8,7 +8,7 @@ const SUPABASE_URL =
   "https://akvhhoaxpnpvzhdebimr.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
-  "PASTE_YOUR_COPIED_PUBLISHABLE_KEY_HERE";
+  "YOUR_ACTUAL_PUBLISHABLE_KEY";
 
 // Connect to Supabase
 const db = window.supabase.createClient(
