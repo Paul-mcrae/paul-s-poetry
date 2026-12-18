@@ -68,6 +68,83 @@ h2{font-size:clamp(27px,5vw,36px);margin:12px 0}
   main{padding:13px}.poems{grid-template-columns:1fr}.stats{gap:7px}
   .stat{padding:12px 7px}.stat strong{font-size:21px}.stat span{font-size:10px}
   .btn{padding:9px 11px}.hero{padding:42px 16px}
+  
+/* =================================
+   PAUL'S POETRY ADMIN DASHBOARD
+================================= */
+
+#adminPanel {
+  display: none;
+  margin: 30px 0;
+  padding: 22px;
+  background: linear-gradient(145deg,#191816,#100f0d);
+  border: 1px solid #80683e;
+  border-radius: 20px;
+}
+
+#adminPanel h2,
+#adminPanel h3 {
+  color: var(--gold);
+}
+
+#adminTools {
+  animation: dashboardEntry .4s ease;
+}
+
+@keyframes dashboardEntry {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#adminTools hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 25px 0;
+}
+
+#adminTools .stats {
+  grid-template-columns: repeat(3,1fr);
+}
+
+#adminTools .stat {
+  min-width: 0;
+  background: #211f1b;
+  border-color: #51432d;
+}
+
+#adminTools .stat strong {
+  color: var(--gold);
+}
+
+#adminTools select {
+  margin: 8px 0 15px;
+}
+
+#adminTools textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+#managePoems {
+  margin-top: 15px;
+}
+
+@media(max-width:600px) {
+  #adminPanel {
+    padding: 14px;
+  }
+
+  #adminTools .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+  
 }
 @media(max-width:390px){.brand{font-size:19px}nav{gap:5px}.btn{font-size:11px;padding:8px 9px}}
 </style>
@@ -93,6 +170,138 @@ h2{font-size:clamp(27px,5vw,36px);margin:12px 0}
     <div class="muted" id="dateLine"></div>
   </section>
 
+<section id="adminPanel" class="panel">
+  <div class="section-head">
+    <div>
+      <div class="tag">PRIVATE CONTROL CENTRE</div>
+      <h2>PAUL'S ADMIN DASHBOARD</h2>
+      <p class="muted">Manage your poetry empire.</p>
+    </div>
+    <button class="btn" id="adminClose">Close</button>
+  </div>
+
+  <!-- ADMIN LOGIN -->
+  <div id="authBox">
+    <h3>Administrator Login</h3>
+    <input class="field" id="adminEmail" type="email"
+      placeholder="Administrator email">
+    <input class="field" id="adminPassword" type="password"
+      placeholder="Password">
+    <button class="btn gold" id="loginButton">Secure Login</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="adminTools" class="hidden">
+
+    <div class="notice success">
+      Administrator authenticated. Welcome to your control centre.
+    </div>
+
+    <!-- OVERVIEW -->
+    <h3>Website Overview</h3>
+    <div class="stats">
+      <div class="stat">
+        <strong id="adminVisits">0</strong>
+        <span>Total Visits</span>
+      </div>
+      <div class="stat">
+        <strong id="adminOnline">0</strong>
+        <span>Online Readers</span>
+      </div>
+      <div class="stat">
+        <strong id="adminUnique">0</strong>
+        <span>Unique Readers</span>
+      </div>
+      <div class="stat">
+        <strong id="adminPoems">0</strong>
+        <span>Total Poems</span>
+      </div>
+      <div class="stat">
+        <strong id="adminLikes">0</strong>
+        <span>Total Likes</span>
+      </div>
+      <div class="stat">
+        <strong id="adminComments">0</strong>
+        <span>Total Comments</span>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- POEM CREATION -->
+    <h3>Poetry Publishing Studio</h3>
+
+    <input class="field" id="poemTitle"
+      maxlength="160" placeholder="Enter poem title">
+
+    <textarea class="field" id="poemBody"
+      rows="10" maxlength="20000"
+      placeholder="Write your masterpiece here..."></textarea>
+
+    <label class="muted">Poetry category</label>
+    <select class="field" id="poemType">
+      <option value="ordinary">Ordinary Poem</option>
+      <option value="pro">PRO Poem</option>
+    </select>
+
+    <label class="muted">Publication status</label>
+    <select class="field" id="poemStatus">
+      <option value="draft">Save as Draft</option>
+      <option value="published">Publish Now</option>
+      <option value="scheduled">Schedule Publication</option>
+    </select>
+
+    <label class="muted">Scheduled publication date</label>
+    <input class="field" type="datetime-local"
+      id="scheduledDate">
+
+    <div class="actions">
+      <button class="btn gold" id="savePoem">
+        Save Poem
+      </button>
+      <button class="btn" id="cancelEdit">
+        Clear Editor
+      </button>
+    </div>
+
+    <hr>
+
+    <!-- COLLECTION MANAGEMENT -->
+    <h3>Manage Poetry Collection</h3>
+
+    <input class="field" id="manageSearch"
+      placeholder="Search your poems...">
+
+    <div id="managePoems"></div>
+
+    <hr>
+
+    <!-- READER ENGAGEMENT -->
+    <h3>Reader Engagement</h3>
+    <div id="adminCommentsList"></div>
+
+    <hr>
+
+    <!-- SECURITY -->
+    <h3>Administrator Security</h3>
+
+    <input class="field" id="newAdminPassword"
+      type="password" minlength="8"
+      placeholder="New administrator password">
+
+    <button class="btn gold" id="changePassword">
+      Change Password
+    </button>
+
+    <button class="btn" id="logoutButton">
+      Sign Out
+    </button>
+
+  </div>
+
+  <div id="adminMessage" class="notice hidden"></div>
+</section>
+  
   <section class="stats" aria-label="Community statistics">
     <div class="stat"><strong id="totalVisits">—</strong><span>Total visits</span></div>
     <div class="stat"><strong id="uniqueReaders">—</strong><span>Unique readers</span></div>
