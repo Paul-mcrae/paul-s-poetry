@@ -1,95 +1,99 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PAUL'S POETRY</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paul's Poetry — Born to Shine, Built to Grow. Original poetry from Kyotera.">
+<title>PAUL'S POETRY | Born to Shine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:system-ui}
-header{background:#111;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #222}header b span{color:#f5c518}
-.btn{padding:10px 16px;border-radius:25px;text-decoration:none;font-weight:800;font-size:13px;display:inline-block}.btn-gold{background:#f5c518;color:#000}.btn-dark{background:#222;color:#fff;border:1px solid #555}
-.clockBox{background:#111;border:2px solid #f5c518;border-radius:16px;padding:14px;margin:12px;display:flex;justify-content:space-between;align-items:center}.clockBox .t{font-size:32px;color:#f5c518;font-weight:900}
-.about{border:2px solid #f5c518;border-radius:20px;margin:12px;padding:20px;text-align:center;background:#121212}.about img{width:110px;height:110px;border-radius:50%;border:3px solid #f5c518;object-fit:cover}
-.card{background:#121212;border:1px solid #222;border-radius:16px;padding:16px;margin:12px}.card h3{color:#f5c518;font-size:15px;margin-bottom:8px}.card p{white-space:pre-line;line-height:1.7;color:#ddd;font-size:14px}.card p.short{max-height:85px;overflow:hidden;position:relative}.card p.short:after{content:"";position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(transparent,#121212)}.read{color:#f5c518;background:#1a1a1a;border:1px solid #333;padding:6px 12px;border-radius:20px;margin-top:8px;font-size:12px;font-weight:700}.acts{display:flex;gap:8px;margin-top:12px;border-top:1px solid #222;padding-top:10px}.acts button{background:#222;border:1px solid #333;color:#fff;padding:7px 12px;border-radius:20px;font-size:12px}.acts button.liked{background:#f5c518;color:#000}
-#adminPanel{position:fixed;inset:0;background:#000;z-index:9999;display:none;padding:14px;overflow:auto}
-</style></head><body>
+:root{--gold:#d6ad60;--dark:#10100f;--panel:#191816;--cream:#f5efe3;--muted:#b7afa2;--line:#39342b}
+*{box-sizing:border-box}body{margin:0;background:var(--dark);color:var(--cream);font-family:Inter,system-ui,sans-serif;padding-bottom:40px}
+header{position:sticky;top:0;z-index:10;background:#10100ff2;border-bottom:1px solid var(--line);padding:13px max(16px,calc((100% - 1000px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:700;letter-spacing:1px}.brand span{color:var(--gold)}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#24221e;color:var(--cream);border-radius:24px;padding:9px 14px;font-weight:700;cursor:pointer;text-decoration:none;font-size:12px}.btn.gold{background:var(--gold);color:#17130b;border-color:var(--gold)}button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1000px;margin:auto;padding:18px}.hero{border:1px solid var(--line);border-radius:20px;padding:34px 20px;text-align:center;background:radial-gradient(ellipse at top,#3a2d18,#171511 60%);margin:12px 0 20px}
+h1,h2,h3{font-family:"Cormorant Garamond",serif}h1{font-size:clamp(38px,8vw,66px);margin:8px 0;color:var(--gold)}.tag{letter-spacing:3px;font-size:11px;color:var(--muted)}.clock{font-size:19px;color:var(--gold);font-weight:700;margin-top:14px}.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat,.panel,.poem{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.stat strong{display:block;font-size:24px;color:var(--gold)}.stat span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.poems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.poem h3{color:var(--gold);font-size:23px;margin:0 0 8px}.poem-body{white-space:pre-line;line-height:1.75;color:#e1d9cc;font-family:"Cormorant Garamond",serif;font-size:19px}.actions{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.actions .btn{padding:8px 11px}.comment-area{margin-top:12px}.comment-area textarea,.field{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#111;color:var(--cream);font:inherit;margin:5px 0}.comment{border-left:2px solid var(--gold);padding:8px 10px;margin:8px 0;background:#211f1b;border-radius:5px;font-size:13px}.premium-label{font-size:10px;color:var(--gold);letter-spacing:1px}
+#adminPanel{display:none;margin:18px 0}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.notice{padding:10px;border-radius:9px;background:#252117;color:var(--gold);font-size:13px;margin:8px 0}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:650px){.poems{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}header{align-items:flex-start}.brand{font-size:20px}.btn{padding:8px 10px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">PAUL'S <span>POETRY</span></div>
+  <nav>
+    <a class="btn" href="#poems">Poems</a>
+    <a class="btn gold" href="#pro">PRO · UGX 5,000</a>
+    <button class="btn" id="adminOpen">Admin</button>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="tag">BORN TO SHINE · BUILT TO GROW</div>
+    <h1>Words that stay.</h1>
+    <div class="muted">Original poetry by Paul · Kyotera, Uganda</div>
+    <div class="clock" id="clock">Loading Kyotera time…</div>
+    <div class="muted" id="dateLine"></div>
+  </section>
 
-<header><b><span>PAUL'S</span> POETRY</b><div style="display:flex;gap:8px"><a class="btn btn-dark" href="#" onclick="showAdmin();return false">🔒 Admin</a><a class="btn btn-gold" href="https://wa.me/256709478798">WhatsApp</a></div></header>
+  <section class="stats" aria-label="Community statistics">
+    <div class="stat"><strong id="totalVisits">—</strong><span>Total visits</span></div>
+    <div class="stat"><strong id="uniqueReaders">—</strong><span>Unique browsers</span></div>
+    <div class="stat"><strong id="onlineReaders">—</strong><span>Active now</span></div>
+  </section>
 
-<div class="clockBox"><div><div class="t" id="clock">09:27:00</div><div style="font-size:12px;color:#aaa" id="date">Kyotera, Uganda</div></div><div style="text-align:right"><div style="color:#0f0;font-size:11px;font-weight:800">● LIVE</div><div style="font-size:11px;color:#888">📍 Kyotera</div><div id="sec" style="color:#f5c518;font-weight:800;font-size:12px">-- sec</div></div></div>
+  <section id="poems">
+    <div class="section-head"><h2>Poetry collection</h2><span class="muted" id="poemCount">Loading…</span></div>
+    <div id="status" class="notice">Connecting to the poetry library…</div>
+    <div id="poemsContainer" class="poems"></div>
+  </section>
 
-<div class="about"><img src="paul.jpg" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200'"><h2 style="color:#f5c518;margin-top:8px">PAUL KAGANDA</h2><div style="background:#f5c518;color:#000;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900;display:inline-block;margin:8px 0">20 YEARS • KYOTERA POET</div><p style="color:#ccc;font-size:14px;text-align:left;white-space:pre-line;margin-top:10px">I am Paul Kaganda, 20 years, Kyotera Uganda. I write about love in small things - coffee, shirts, keys, ugly rice. Real Ugandan love.
+  <section id="pro" class="panel" style="margin-top:22px;text-align:center">
+    <div class="premium-label">THE PREMIUM READING EXPERIENCE</div>
+    <h2 style="color:var(--gold);font-size:34px;margin:8px">PAUL'S POETRY PRO</h2>
+    <p class="muted">Exclusive collections, early releases and a richer poetry experience.</p>
+    <h2 style="font-size:32px;margin:8px">UGX 5,000 <small class="muted">/ month</small></h2>
+    <p class="muted">Membership checkout is not enabled yet. We will activate payments only after secure provider verification is configured.</p>
+    <button class="btn gold" disabled>PRO membership — coming soon</button>
+  </section>
 
-Reading "The Fault in Our Stars" in my village field taught me to write from heart.
-
-This website is my heart, live from Kyotera.</p></div>
-
-<h2 style="padding:16px">My Poems 🔥 <span id="pcount">10</span></h2><div id="poemsArea"></div>
-
-<footer style="text-align:center;padding:20px;color:#555;font-size:11px;border-top:1px solid #111;margin-top:20px">© 2026 PAUL'S POETRY • <span id="ft"></span><br>Made with ❤️ in Kyotera</footer>
-
-<div id="adminPanel">
-<div style="max-width:400px;margin:50px auto;background:#111;border:2px solid #f5c518;border-radius:20px;padding:24px;text-align:center" id="loginBox">
-<h2 style="color:#f5c518">🔒 ADMIN LOGIN</h2>
-<p style="color:#666;font-size:12px;margin:8px 0">Secure access only</p>
-<input type="password" id="pass" placeholder="Enter password" style="width:100%;padding:12px;margin:12px 0;border-radius:10px;background:#1a1a1a;color:#fff;border:1px solid #333">
-<button onclick="doLogin()" style="width:100%;padding:12px;background:#f5c518;border:none;border-radius:25px;font-weight:900;color:#000">UNLOCK</button>
-<p id="err" style="color:#f55;display:none;margin-top:10px">Access denied</p>
-<button onclick="hideAdmin()" style="margin-top:12px;background:#222;color:#888;border:1px solid #333;padding:8px 16px;border-radius:20px;width:100%">← Back to site</button>
-</div>
-
-<div style="max-width:600px;margin:0 auto;display:none" id="dashBox">
-<div style="background:#111;border:1px solid #f5c518;border-radius:14px;padding:12px;display:flex;justify-content:space-between;margin-bottom:12px;align-items:center">
-<div><div id="clock2" style="color:#f5c518;font-weight:900">00:00:00</div><div style="color:#0f0;font-size:11px">● ADMIN LIVE</div></div>
-<button onclick="hideAdmin()" style="background:#222;color:#fff;border:1px solid #444;padding:6px 12px;border-radius:20px">✕ Close</button>
-</div>
-
-<div style="background:#121212;border:1px solid #222;border-radius:14px;padding:14px;margin-bottom:12px">
-<h3 style="color:#f5c518;font-size:14px;margin-bottom:8px">🔑 Change Password</h3>
-<input type="password" id="oldPass" placeholder="Current password" style="width:100%;padding:10px;background:#1a1a1a;color:#fff;border:1px solid #333;border-radius:10px;margin-top:6px">
-<input type="password" id="newPass" placeholder="New password" style="width:100%;padding:10px;background:#1a1a1a;color:#fff;border:1px solid #333;border-radius:10px;margin-top:8px">
-<input type="password" id="confirmPass" placeholder="Confirm new password" style="width:100%;padding:10px;background:#1a1a1a;color:#fff;border:1px solid #333;border-radius:10px;margin-top:8px">
-<button onclick="changePass()" style="width:100%;margin-top:10px;padding:10px;background:#222;color:#f5c518;border:1px solid #f5c518;border-radius:25px;font-weight:800">Update Password</button>
-<div id="passMsg"></div>
-</div>
-
-<div style="background:#121212;border:1px solid #222;border-radius:14px;padding:14px">
-<input id="pTitle" placeholder="Poem Title" style="width:100%;padding:12px;background:#1a1a1a;color:#fff;border:1px solid #333;border-radius:10px">
-<textarea id="pBody" placeholder="Full poem body..." style="width:100%;height:130px;padding:12px;background:#1a1a1a;color:#fff;border:1px solid #333;border-radius:10px;margin-top:10px"></textarea>
-<button onclick="addNewPoem()" style="width:100%;margin-top:12px;padding:14px;background:#f5c518;color:#000;border:none;border-radius:25px;font-weight:900">+ ADD TO WEBSITE 🌍 ⌚</button>
-<div id="msg"></div>
-</div>
-</div>
-</div>
-
-<script>
-var defaultPoems=[
-["THE COFFEE WE SHARE","I wake before the kettle sings your name,\nThe kitchen cold without your sleepy light,\nI measure two spoons just the same,\nOne strong for you, one soft and light,\nAnd wait to hear your morning feet.\n\nYou shuffle in, your hair a tangled crown,\nYour hoodie falling off one sleepy shoulder,\nYou steal my mug and never put it down,\nYou say I'm cold but pull me closer,\nAnd suddenly the day is warmer than the coffee."],
-["HOW YOU FOLD MY SHIRTS","You fold my shirts like you mean it,\nNot perfect, but with care in each crease,\nSleeves tucked in, buttons hiding,\nAs if you're telling them peace,\nStay here, he will be back.\n\nI watch you from the doorway,\nYour tongue out in concentration,\nYou think I don't notice the way,\nYou smooth the collar with dedication,\nAs if you're ironing me into staying."],
-["YOUR KEYS ON MY TABLE","Your keys land loud on my table,\nA jingle that means you are home,\nNo knock, no text, no fable,\nJust metal music, you have roamed,\nBack to where you belong.\n\nYou kick off shoes like you own the floor,\nYou own the floor, you own the room,\nYou own the tiredness behind my door,\nAnd turn my evening from gloom,\nTo home, just by those keys."],
-["GROCERY LIST LOVE","We write our grocery list on the back of bills,\nYour handwriting big, mine cramped and small,\nMilk, bread, eggs, and your little frills,\nChocolate that you say is for us all,\nBut I know you buy it for me.\n\nYou add 'love' at the bottom as a joke,\nI cross it out and write 'more love',\nThe shopkeeper thinks we're broke,\nCounting coins with hands in glove,\nBut rich in grocery list love."],
-["WE COOK UGLY RICE","We cook rice that always sticks a bit,\nYou say it's my heat, I say it's your pot,\nWe both are right, we both admit,\nThat perfect rice we have not,\nBut perfect evenings we have.\n\nWe eat it off one plate because we are lazy,\nOr romantic, we can't decide,\nYour spoon fights mine, it's hazy,\nWho gets the last bite, with pride,\nWe cook ugly rice, beautiful us."],
-["THE DISHES AT MIDNIGHT","We do dishes at midnight again,\nBecause we procrastinated all day,\nPlates stacked like our maybe and when,\nSoaked in water turning grey,\nWaiting for us to face them.\n\nYou wash, I dry, we both complain,\nAbout whose turn it was yesterday,\nSoap bubbles pop like our small disdain,\nAnd disappear the same way,\nWe do dishes, and we stay."],
-["NIGHT BUS YOUR HEAD ON MY SHOULDER","The night bus smells of diesel and day-old sweat,\nWe take it because taxi is too dear,\nYour head finds my shoulder, heavy, yet,\nLight as permission to be near,\nIn public, unashamed.\n\nPeople stare, we don't care, we are tired,\nYour breath matches the bumpy road,\nI am your pillow, you are my desired,\nHeavy, heavy, heavy load,\nOf love on a night bus."],
-["YOUR UMBRELLA IS TOO SMALL","Your umbrella is too small for two,\nWe walk like crabs, shoulder to shoulder,\nYou tilt it to my side, I tilt to you,\nWe both get wet, just colder,\nBut never let go to stay dry.\n\nKyotera rain is not romantic in books,\nIt's muddy and cold and loud,\nBut under your small umbrella, it looks,\nLike we are the only crowd,\nToo in love to care about rain."],
-["HOW YOU STEAL MY HOODIE","You steal my hoodie every cold morning,\nNot asking, just wearing it like it's yours,\nYou say it smells better in your adorning,\nThan in my closet behind closed doors,\nAnd you are right, it does.\n\nIt hangs to your knees, sleeves too long,\nYou swim in my size, I swim in you,\nYou say it's warm, you say I'm wrong,\nTo want it back, and I know it's true,\nKeep it, keep me warm in you."],
-["THE WAY YOU CHARGE MY PHONE","My phone dies always at eleven percent,\nYou roll your eyes and plug it in,\nYou say I live too loud, too spent,\nAnd never let the low light win,\nYou charge my chaos with your calm.\n\nYou charge my phone, you charge my day,\nWithout asking, without a speech,\nYou just do it, in your quiet way,\nThe way love is supposed to teach,\nBy doing, not saying."]
-];
-
-function getPass(){return localStorage.getItem('paul_admin_pass')||'Paul';}
-
-function updateClock(){
-var d=new Date();var h=d.getHours().toString().padStart(2,'0');var m=d.getMinutes().toString().padStart(2,'0');var s=d.getSeconds().toString().padStart(2,'0');
-var time=h+':'+m+':'+s;
-document.getElementById('clock').innerHTML=time;
-document.getElementById('sec').innerHTML=s+' sec';
-var ft=document.getElementById('ft'); if(ft) ft.innerHTML=time+' EAT';
-var c2=document.getElementById('clock2'); if(c2) c2.innerHTML=time;
-var dateStr=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-document.getElementById('date').innerHTML=dateStr;
-}
-setInterval(updateClock,1000); updateClock();
-
-function getPoems(){var extra=JSON.parse(localStorage.getItem('paul_poems')||'[]');return extra.concat(defaultPoems);}
-function renderPoems(){
-var poems=getPoems();document.getElementById('pcount').innerHTML=poems.length;var html='';
-for(var i=0;i<poems.length;i++){
-var title=poems[i][0];var body=poems[i][1];
-var likes=localStorage.getItem('like_'+i)||0;
-var long=body.length>180;
-var isNew=i < (JSON.parse(localStorage.getItem('paul_poems')
+  <section id="adminPanel" class="panel">
+    <div class="section-head"><h2>Admin dashboard</h2><button class="btn" id="adminClose">Close</button></div>
+    <div id="authBox">
+      <p class="muted">Sign in with the administrator account created in Supabase Authentication.</p>
+      <input class="field" id="adminEmail" type="email" placeholder="Admin email" autocomplete="username">
+      <input class="field" id="adminPassword" type="password" placeholder="Password" autocomplete="current-password">
+      <button class="btn gold" id="loginButton">Sign in</button>
+    </div>
+    <div id="adminTools" class="hidden">
+      <div class="stats">
+        <div class="stat"><strong id="adminVisits">—</strong><span>Visits</span></div>
+        <div class="stat"><strong id="adminLikes">—</strong><span>Likes</span></div>
+        <div class="stat"><strong id="adminComments">—</strong><span>Comments</span></div>
+      </div>
+      <h3 id="formHeading">Publish a poem</h3>
+      <input class="field" id="poemTitle" placeholder="Poem title">
+      <textarea class="field" id="poemBody" rows="7" placeholder="Write your poem…"></textarea>
+      <label class="muted"><input type="checkbox" id="poemPremium"> Premium poem (memberships not yet activated)</label>
+      <div class="actions">
+        <button class="btn gold" id="savePoem">Publish poem</button>
+        <button class="btn" id="cancelEdit">Cancel edit</button>
+        <button class="btn" id="logoutButton">Sign out</button>
+      </div>
+      <div id="managePoems"></div>
+      <h3>Recent comments</h3><div id="adminCommentsList"></div>
+      <h3>Change admin password</h3>
+      <input class="field" id="newAdminPassword" type="password" minlength="8" placeholder="New password (at least 8 characters)">
+      <button class="btn" id="changePassword">Update password</button>
+    </div>
+    <div id="adminMessage" class="notice hidden" role="status"></div>
+  </section>
+</main>
+<div class="footer">© <span id="year"></span> PAUL'S POETRY · Kyotera, Uganda</div>
+</body>
+</html>
